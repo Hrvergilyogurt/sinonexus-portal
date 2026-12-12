@@ -1,18 +1,40 @@
-# 中国政商生态、派系观察与二十一大推演全景门户 (SinoNexus Portal)
+# 中国政商生态、派系观察与二十一大推演全景门户（SinoNexus Portal）
 
-在线访问：[https://hrvergilyogurt.github.io/sinonexus-portal/](https://hrvergilyogurt.github.io/sinonexus-portal/)
+本仓库为《中国政商生态、派系观察与二十一大推演全景门户》的静态发布仓库，通过 GitHub Pages 自动构建并对外发布。
 
-## 覆盖板块
+- **在线访问地址**：https://hrvergilyogurt.github.io/sinonexus-portal/
+- **发布分支**：`main`（根目录 `/`，已启用 `.nojekyll` 跳过 Jekyll 处理）
+- **当前版本**：`2026.12 全量整合旗舰版`
 
-1. 二十一大人事与高层
+## 仓库结构
+
+| 文件 / 目录 | 说明 |
+|---|---|
+| `index.html` | 单文件自包含旗舰版监测门户入口 |
+| `.nojekyll` | 禁用 GitHub Pages 默认 Jekyll 构建，直出静态文件 |
+| `README.md` | 仓库说明与运维指引 |
+| `CHANGELOG.md` | （周更逐步维护）版本变更记录 |
+| `briefs/` | （周更逐步维护）每期一页纸精炼周报 |
+
+## 常规监测板块
+
+1. 二十一大人事与高层动向
 2. 反腐与落马追踪
-3. 国资 / 房企化债
+3. 国资与房企化债
 4. 新质生产力与一级市场
-5. 金融监管
+5. 金融监管与机构整合
 6. 地方政商生态
 
-## 运营与发布规范
+## 证据分级与合规红线（L1–L4）
 
-- **证据分级**：严格遵守 L1–L4 证据分级，不将未经证实的传闻混入事实卡片。
-- **更新节奏**：每周日执行例行更新，同步维护云端 Google Sheets 主数据库（00–68 表）与 Google Drive HTML 备份。
-- **校验流程**：每次修改 `index.html` 后，均需通过 `node --check` 语法校验与 Playwright 页面无报错验证，再推送至 `main` 分支触发 GitHub Pages 自动构建。
+- **L1（官方权威）**：新华社、人民日报、中纪委国家监委（CCDI）、司法机关通报及交易所/银行间正式公告。
+- **L2（主流财经/交叉印证）**：财新、澎湃、第一财经、路透、彭博等可独立核验的公开报道。
+- **L3（量化观察/线索追踪）**：尚未官宣的观察对象严格标注 `【L3 量化观察 · 证据边界】`，不做定性结论。
+- **L4（传闻隔离）**：严禁引用未经核实的低质传闻站链接或混入事实卡片。
+
+## 上线前质检标准
+
+每次推送 `main` 前执行 `sinonexus-weekly-ops` 质检流程：
+1. 提取 `index.html` 内所有内联 `<script>` 并执行 `node --check`，确保 **0 语法错误**。
+2. 无头浏览器实测页面渲染、控制台与运行时错误（**0 `pageerror` / 0 `console.error`**）。
+3. 推送后核验 GitHub Pages 构建状态为 `built` 且公网返回 `HTTP 200`。
