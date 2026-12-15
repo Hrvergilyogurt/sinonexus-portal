@@ -1,0 +1,46 @@
+name: SinoNexus Portal QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".nojekyll"
+      - "scripts/qa_check.py"
+      - ".github/workflows/qa.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portal-qa:
+    name: JS Syntax, L4 Compliance & Playwright Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright
+          python3 -m playwright install chromium --with-deps
+
+      - name: Run SinoNexus QA Gates
+        run: python3 scripts/qa_check.py
