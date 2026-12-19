@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Concentric radar rings evoking SinoNexus five-ring network -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#3B82F6"
+        android:strokeAlpha="0.45" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,33 A21,21 0 1,1 53.99,33 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#06B6D4"
+        android:strokeAlpha="0.65" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,42 A12,12 0 1,1 53.99,42 Z"
+        android:strokeWidth="2.0"
+        android:strokeColor="#60A5FA" />
+
+    <!-- Radiating network edges -->
+    <path
+        android:pathData="M54,54 L76,34"
+        android:strokeWidth="2.0"
+        android:strokeColor="#38BDF8" />
+    <path
+        android:pathData="M54,54 L33,38"
+        android:strokeWidth="1.8"
+        android:strokeColor="#60A5FA" />
+    <path
+        android:pathData="M54,54 L73,73"
+        android:strokeWidth="1.8"
+        android:strokeColor="#60A5FA" />
+    <path
+        android:pathData="M54,54 L34,72"
+        android:strokeWidth="1.8"
+        android:strokeColor="#38BDF8" />
+
+    <!-- Outer nodes -->
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M76,34m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M33,38m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M73,73m-3.8,0a3.8,3.8 0,1 1,7.6 0a3.8,3.8 0,1 1,-7.6 0" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M34,72m-3.4,0a3.4,3.4 0,1 1,6.8 0a3.4,3.4 0,1 1,-6.8 0" />
+
+    <!-- Core nexus node -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M54,54m-6.2,0a6.2,6.2 0,1 1,12.4 0a6.2,6.2 0,1 1,-12.4 0" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M54,54m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+</vector>

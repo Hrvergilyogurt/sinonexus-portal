@@ -1,0 +1,233 @@
+/*
+ * SinoNexus Android WebView Mobile Adaptation
+ * Injected dynamically at runtime; does not modify the desktop index.html.
+ */
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(59, 130, 246, 0.22);
+  overscroll-behavior-y: contain;
+}
+
+/* Give comfortable breathing room above the native bottom navigation bar */
+.main-wrapper {
+  margin-left: 0 !important;
+  padding-bottom: 18px !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+.page-content {
+  padding: 12px 12px 24px !important;
+}
+
+/* Since the app provides a native bottom bar + "更多" sheet, keep topbar compact */
+.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 120 !important;
+  backdrop-filter: blur(10px);
+}
+
+.ticker-bar {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+}
+
+.ticker-left {
+  width: 100% !important;
+}
+
+.ticker-text {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.ticker-actions-compact {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 6px !important;
+  padding-bottom: 2px !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ticker-actions-compact::-webkit-scrollbar {
+  display: none;
+}
+
+.ticker-actions-compact .btn {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  min-height: 30px !important;
+}
+
+/* Make the quick-strip bar smoothly scrollable and compact on mobile */
+.quick-strip-bar {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 8px 6px !important;
+  scrollbar-width: none;
+}
+
+.quick-strip-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive grids & cards on narrow screens */
+@media (max-width: 680px) {
+  .kpi-grid,
+  .stats-grid,
+  .card-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .metrics-grid,
+  .hub-grid,
+  .dossier-grid,
+  .overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .header-row,
+  .page-header,
+  .section-header,
+  .filter-bar,
+  .toolbar,
+  .search-row {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  select,
+  .search-input {
+    max-width: 100% !important;
+    min-height: 38px !important;
+    font-size: 14px !important;
+  }
+
+  h1 { font-size: 1.25rem !important; line-height: 1.35 !important; }
+  h2 { font-size: 1.1rem !important; line-height: 1.35 !important; }
+  h3 { font-size: 1rem !important; line-height: 1.35 !important; }
+}
+
+/* Smooth horizontal scrolling for all data tables */
+.table-wrap,
+.table-container,
+.sino-mobile-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-radius: 10px;
+}
+
+.table-wrap table,
+.sino-mobile-table-wrap table {
+  min-width: 540px;
+  font-size: 12.5px !important;
+}
+
+.table-wrap th,
+.table-wrap td,
+.sino-mobile-table-wrap th,
+.sino-mobile-table-wrap td {
+  padding: 7px 9px !important;
+  line-height: 1.4 !important;
+}
+
+/* Network graph & SVG/canvas containers */
+.canvas-box,
+.network-canvas-wrap,
+svg.network-svg {
+  max-width: 100% !important;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.canvas-box {
+  height: 400px !important;
+}
+
+/* Full-screen friendly dossier modals on mobile */
+.modal-backdrop {
+  padding: 0 !important;
+  align-items: flex-end !important;
+}
+
+.modal-content {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 94vh !important;
+  max-height: 94vh !important;
+  border-radius: 16px 16px 0 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.modal-sticky-bar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  padding: 10px 12px !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.modal-inner-body {
+  padding: 12px 12px 28px !important;
+}
+
+/* Make tab rows inside modals horizontally scrollable */
+.modal-tabs,
+.dossier-tabs,
+.tab-bar,
+.subtabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  gap: 6px !important;
+  padding-bottom: 4px !important;
+  scrollbar-width: none;
+}
+
+.modal-tabs::-webkit-scrollbar,
+.dossier-tabs::-webkit-scrollbar,
+.tab-bar::-webkit-scrollbar,
+.subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-tabs button,
+.dossier-tabs button,
+.tab-bar button,
+.subtabs button {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ensure sidebar drawer sits comfortably above sticky topbar when opened */
+.sidebar {
+  z-index: 240 !important;
+}
+
+.sidebar-backdrop {
+  z-index: 230 !important;
+}
+
+/* Prevent accidental horizontal overflow from wide inline-flex/pre blocks */
+pre, code {
+  max-width: 100%;
+  overflow-x: auto;
+  word-break: break-word;
+}
