@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -27,6 +28,25 @@ const val PORTAL_ENTRY_URL = "https://$PORTAL_VIRTUAL_HOST/portal/index.html"
 private const val PORTAL_CSS_URL = "https://$PORTAL_VIRTUAL_HOST/assets/mobile_adapt.css"
 private const val PORTAL_JS_URL = "https://$PORTAL_VIRTUAL_HOST/assets/mobile_bridge.js"
 
+/**
+ * Custom WebView that prevents parent Compose/AndroidViewHolder containers from
+ * intercepting touch/scroll gestures on Android 14+ devices.
+ */
+class SinoWebView(context: Context) : WebView(context) {
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                parent?.requestDisallowInterceptTouchEvent(true)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                parent?.requestDisallowInterceptTouchEvent(false)
+            }
+        }
+        return super.onTouchEvent(event)
+    }
+}
+
 class PortalWebController {
     internal var webView: WebView? = null
 
@@ -44,6 +64,17 @@ class PortalWebController {
 
     fun reloadPortal() {
         webView?.loadUrl(PORTAL_ENTRY_URL)
+    }
+
+    fun onResume() {
+        webView?.let {
+            it.onResume()
+            it.resumeTimers()
+        }
+    }
+
+    fun onPause() {
+        webView?.onPause()
     }
 
     /**
@@ -113,11 +144,14 @@ fun createConfiguredPortalWebView(
             if (path == "index.html" || path.isEmpty()) {
                 try {
                     val stream = syncManager.openActiveIndexStream()
-                    WebResourceResponse("text/html", "UTF-8", stream).apply {
-                        responseHeaders = mapOf(
-                            "Cache-Control" to "no-store, no-cache, must-revalidate"
-                        )
-                    }
+                    WebResourceResponse(
+                        "text/html",
+                        "UTF-8",
+                        200,
+                        "OK",
+                        mapOf("Cache-Control" to "no-store, no-cache, must-revalidate"),
+                        stream
+                    )
                 } catch (_: Exception) {
                     null
                 }
@@ -129,26 +163,37 @@ fun createConfiguredPortalWebView(
         .build()
 
     var hasFinishedOnce = false
+    fun markReady() {
+        if (!hasFinishedOnce) {
+            hasFinishedOnce = true
+            onFirstLoadComplete()
+        }
+    }
 
-    val webView = WebView(context).apply {
+    val webView = SinoWebView(context).apply {
         layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         )
         setBackgroundColor(Color.parseColor("#070B14"))
+        isFocusable = true
+        isFocusableInTouchMode = true
+        isClickable = true
+        isLongClickable = true
+        isVerticalScrollBarEnabled = true
+        isHorizontalScrollBarEnabled = false
         overScrollMode = WebView.OVER_SCROLL_NEVER
 
         settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             allowFileAccess = false
             allowContentAccess = false
             loadWithOverviewMode = true
             useWideViewPort = true
-            builtInZoomControls = true
+            builtInZoomControls = false
             displayZoomControls = false
-            setSupportZoom(true)
+            setSupportZoom(false)
             setSupportMultipleWindows(true)
             javaScriptCanOpenWindowsAutomatically = true
             textZoom = 100
@@ -191,19 +236,25 @@ fun createConfiguredPortalWebView(
                 }
             }
 
+            override fun onPageCommitVisible(view: WebView, url: String?) {
+                super.onPageCommitVisible(view, url)
+                markReady()
+            }
+
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
                 injectMobileEnhancements(view)
-                if (!hasFinishedOnce) {
-                    hasFinishedOnce = true
-                    onFirstLoadComplete()
-                }
+                markReady()
+                view.requestFocus()
             }
         }
 
         webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgressChanged(newProgress)
+                if (newProgress >= 85) {
+                    markReady()
+                }
             }
 
             override fun onCreateWindow(
@@ -224,7 +275,10 @@ fun createConfiguredPortalWebView(
     }
 
     controller.webView = webView
-    webView.loadUrl(PORTAL_ENTRY_URL)
+    // Defer initial load until the WebView is attached and measured with real screen dimensions.
+    webView.post {
+        webView.loadUrl(PORTAL_ENTRY_URL)
+    }
     return webView
 }
 

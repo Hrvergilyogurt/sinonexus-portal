@@ -160,8 +160,26 @@ fun PortalScreen(onExitApp: () -> Unit) {
         triggerSync(silent = true)
     }
 
-    DisposableEffect(Unit) {
+    // Failsafe so the loading overlay can never remain stuck over the WebView.
+    LaunchedEffect(isInitialLoading) {
+        if (isInitialLoading) {
+            kotlinx.coroutines.delay(3500L)
+            isInitialLoading = false
+        }
+    }
+
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            when (event) {
+                androidx.lifecycle.Lifecycle.Event.ON_RESUME -> webController.onResume()
+                androidx.lifecycle.Lifecycle.Event.ON_PAUSE -> webController.onPause()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
             webViewRef?.destroy()
             webController.webView = null
         }
@@ -263,11 +281,7 @@ fun PortalScreen(onExitApp: () -> Unit) {
                         }
                     )
 
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = isInitialLoading,
-                        enter = fadeIn(),
-                        exit = fadeOut()
-                    ) {
+                    if (isInitialLoading) {
                         LoadingOverlay()
                     }
                 }
