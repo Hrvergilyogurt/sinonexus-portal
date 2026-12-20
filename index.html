@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中国政商关系、人事观察与二十一大研究数据库（2026.12 整合研究版）</title>
+<title>中国政商关系、人事观察与二十一大研究数据库（2026.12.20 周更旗舰版）</title>
 <style>
   :root {
     --bg-dark: #070b14;
@@ -1572,7 +1572,7 @@
     </div>
     <div class="nav-item" data-page="dossiers" onclick="switchPage('dossiers', this)">
       <div class="nav-item-left"><span>📚</span><span>专题报告中心</span></div>
-      <span class="nav-badge gold" id="navDossierBadge">67份·00-67表</span>
+      <span class="nav-badge gold" id="navDossierBadge">68份·00-69表</span>
     </div>
     <div class="nav-item" data-page="congress21" onclick="switchPage('congress21', this)">
       <div class="nav-item-left"><span>🗳️</span><span>二十一大观察专区</span></div>
@@ -1623,7 +1623,7 @@
   </nav>
 
   <div class="sidebar-footer">
-    <div class="sidebar-meta-row" title="2026-12-08 沪帅落定与外交专报版 (12.07张国清兼任上海市委书记 · 第34/38/41表刷新上海2026国企厅官台账与李强任期辨析 · 第67表外交整肃与国安接管 · 67份专报 · 119星图节点)">📅 基准：<strong id="lastSyncTimeLabel">2026-12-14 · 67份专报全站审计合规旗舰版 (v2026.12.14)</strong></div>
+    <div class="sidebar-meta-row" title="2026-12-20 周日例行更新 (12.16吉林邱江落马第65虎 · 12.18张灼华/梁潮平移送司法与蔡典维双开 · 12.17惠誉降万科至RD · 12.14恒大汽车除牌 · 于立军正部履新工商联 · 许昆林当选辽宁书记 · 12.18晶存科技涨43.58%与BIS47实体 · 云端00-69表 · 68份专报)">📅 基准：<strong id="lastSyncTimeLabel">2026-12-20 · 68份专报周更审计旗舰版 (v2026.12.20)</strong></div>
     <div class="sidebar-meta-row">☁️ 云端：<a href="https://docs.google.com/spreadsheets/d/1AkN7R7JbOSb8BgBLkn8J4GxIhEFeKwZfcPB8w1_Yrjs/edit" target="_blank" rel="noopener">Google Sheet 实时主库 ↗</a></div>
     <div class="sidebar-meta-row">⌨️ 快捷：<strong>/ 检索 · Alt+← 返回 · Esc</strong></div>
   </div>
@@ -1636,13 +1636,13 @@
       <div class="ticker-left" onclick="document.getElementById('topTickerBar').classList.toggle('expanded')" title="点击展开/收起完整快讯">
         <span class="live-dot"></span>
         <div class="ticker-text">
-          <strong>🏛️ 2026.12.09 上海国投系AI核查追踪更新 (v2026.12.14.39)：</strong>第35表新增<strong>上海国投先导母基金+150亿未来产业基金AI/硬科技IPO风险分级台账</strong>（追踪阶跃星辰/无问芯穹暂停赴港IPO、瀚博/模速空间/核聚变早期项目及已上市五企，并开启后台全网监测） · 同步张国清兼任上海书记与第67外交专报 · 全站67份专报·119节点
+          <strong>🏛️ 2026.12.20 周日例行更新 (v2026.12.20)：</strong><strong>12.16 吉林常委邱江落马</strong>（年内第65虎，12.12卢小青第64虎） · <strong>12.18 张灼华/梁潮平移送司法、湖南建投原董事长蔡典维双开</strong> · <strong>12.17 惠誉下调万科至 RD</strong>（MTN005 12.21表决）与<strong>12.14 恒大汽车正式除牌</strong> · 于立军正部履新工商联、许昆林当选辽宁书记 · <strong>12.18 晶存科技首日+43.58% / 美国BIS实体清单新增47实体</strong> · 云端00–69表·68份专报
         </div>
       </div>
       <div class="ticker-actions-compact">
-        <button class="btn btn-danger" style="padding:3px 10px;font-size:11.2px;" onclick="openMengQingfengCaseModal()">孟庆丰被查专报 →</button>
-        <button class="btn" style="padding:3px 10px;font-size:11.2px;border-color:rgba(56,189,248,0.65);color:#bae6fd;background:rgba(56,189,248,0.18);" onclick="openDiplomaticPurgeModal()">🌐 外交整肃与国安接管专报 →</button>
-        <button class="btn btn-primary hide-narrow" id="tickerDossierBtn" style="padding:3px 10px;font-size:11.2px;" onclick="switchPage('dossiers')">📚 专报中心(67) →</button>
+        <button class="btn btn-danger" style="padding:3px 10px;font-size:11.2px;" onclick="switchPage('cases'); openCaseDetailModal('case-qiujiang-jl-yn-20261216');">邱江被查(65虎) →</button>
+        <button class="btn" style="padding:3px 10px;font-size:11.2px;border-color:rgba(245,158,11,0.65);color:#fde68a;background:rgba(245,158,11,0.18);" onclick="openMinmetalsNexusModal()">⛏️ 中国五矿专报(69表) →</button>
+        <button class="btn btn-primary hide-narrow" id="tickerDossierBtn" style="padding:3px 10px;font-size:11.2px;" onclick="switchPage('dossiers')">📚 专报中心(68) →</button>
         <button type="button" class="btn" id="tickerDrawerBtn" style="padding:3px 9px;font-size:11.2px;background:rgba(15,23,42,0.72);border-color:rgba(148,163,184,0.35);" onclick="toggleTopPopover('tickerQuickDrawer', event)">🗂️ 快讯专报速览 (34) ▾</button>
       </div>
       <div id="tickerQuickDrawer" class="top-popover-panel ticker-drawer-panel" onclick="event.stopPropagation()">
@@ -1651,6 +1651,7 @@
           <button type="button" class="btn btn-ghost" style="padding:2px 8px; font-size:11px;" onclick="closeAllTopPopovers()">✕ 收起</button>
         </div>
         <div class="ticker-drawer-grid" onclick="closeAllTopPopovers()">
+          <button class="btn btn-amber" style="padding:3px 9px;font-size:11px;" onclick="openMinmetalsNexusModal()">⛏️ 中国五矿·国文清·五矿信托(69表) →</button>
           <button class="btn" style="padding:3px 9px;font-size:11px;border-color:rgba(234,179,8,0.65);color:#fef08a;background:rgba(234,179,8,0.18);" onclick="openEverbrightCorruptionModal()">⚡ 光大集团五大窝案专报 →</button>
           <button class="btn" style="padding:3px 9px;font-size:11px;border-color:rgba(244,63,94,0.6);color:#fecdd3;background:rgba(244,63,94,0.18);" onclick="openZhongzhiEmpireCollapseModal()">🏛️ 中植系4600亿元债务危机专报 →</button>
           <button class="btn" style="padding:3px 9px;font-size:11px;border-color:rgba(6,182,212,0.6);color:#a5f3fc;background:rgba(6,182,212,0.16);" onclick="openTroubledFinBailoutMaModal()">🏦 海通与跨牌照违约出险重组 →</button>
@@ -1699,7 +1700,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn btn-amber" id="headerDossierBtn" onclick="switchPage('dossiers')" title="按四大赛道与七大专题簇浏览全部67份专报及云端00-67表全量映射">📚 专题报告中心 (67)</button>
+        <button class="btn btn-amber" id="headerDossierBtn" onclick="switchPage('dossiers')" title="按四大赛道与七大专题簇浏览全部68份专报及云端00-69表全量映射">📚 专题报告中心 (68)</button>
         <button class="btn" id="densityToggleBtn" onclick="toggleViewDensity()">📖 视图：精简卡片</button>
         <span id="cloudSyncBadge" class="tag tag-emerald" style="padding:5px 9px; font-size:11px; cursor:pointer;" onclick="syncFromGoogleSheet(true)">☁️ 云端已联动</span>
         <button type="button" class="btn" id="topToolsMenuBtn" onclick="toggleTopPopover('topToolsDropdown', event)">⚙️ 数据与管理 ▾</button>
@@ -1720,7 +1721,7 @@
       <button type="button" class="qstrip-nav-btn" id="qstripLeftBtn" onclick="scrollQuickStrip(-280)" title="向左滑动菜单">◀</button>
       <div class="quick-module-strip" id="quickModuleStrip" title="按住鼠标左键左右拖动，或直接滚动鼠标滚轮横向浏览">
         <button class="qtab active" data-qpage="overview" onclick="switchPage('overview')">📊 全景总览</button>
-        <button class="qtab highlight-tab" id="qtabDossierBtn" data-qpage="dossiers" onclick="switchPage('dossiers')">📚 专题报告中心(67)</button>
+        <button class="qtab highlight-tab" id="qtabDossierBtn" data-qpage="dossiers" onclick="switchPage('dossiers')">📚 专题报告中心(68)</button>
         <button class="qtab highlight-tab" data-qpage="congress21" onclick="switchPage('congress21')">🗳️ 二十一大观察</button>
         <button class="qtab highlight-tab" data-qpage="factions" onclick="switchPage('factions')">🧭 政治派系观察</button>
         <button class="qtab highlight-tab" data-qpage="biznet" onclick="switchPage('biznet')">🏢 中国政商关系网</button>
@@ -1743,7 +1744,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
       <div style="font-weight:700; color:#93c5fd; font-size:13px;" id="searchHeaderTitle">🔎 全站跨库分词检索结果：共 <span id="searchCount">0</span> 条匹配 <span style="font-weight:400; font-size:11.3px; color:var(--text-muted); margin-left:6px;">(支持空格多词交集 · ↑↓ 键切换 · Enter 打开 · Esc 关闭)</span></div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="btn btn-amber" id="searchBrowseDossiersBtn" style="padding:4px 9px; font-size:11.5px;" onclick="clearGlobalSearch(); switchPage('dossiers');">📚 浏览全部67份专报</button>
+        <button class="btn btn-amber" id="searchBrowseDossiersBtn" style="padding:4px 9px; font-size:11.5px;" onclick="clearGlobalSearch(); switchPage('dossiers');">📚 浏览全部68份专报</button>
         <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="clearGlobalSearch()">✖ 关闭搜索</button>
       </div>
     </div>
@@ -1760,18 +1761,18 @@
       <div class="section-header">
         <div>
           <div class="section-title">📊 中国政商生态、派系格局与二十一大人事全景总览</div>
-          <div class="section-desc">实时对齐云端主库 00–67 表 · 集成 67 份专题研究报告、二十大以来 68+ 落马高官卷宗、五环 119 节点关系星图、七大派系与双维量化压力沙盘</div>
+          <div class="section-desc">实时对齐云端主库 00–69 表 · 集成 68 份专题研究报告、二十大以来 70+ 落马高官卷宗（2026年内已达65虎）、五环 119 节点关系星图、七大派系与双维量化压力沙盘</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span class="tag tag-blue" style="padding:4px 9px;">更新截至 2026-12-13</span>
-          <span class="tag tag-red" style="padding:4px 9px;">最新审查通报：12.12 卢小青 · 12.06 孟庆丰 · 12.02 沈晓明 · 11.24 陈吉宁</span>
+          <span class="tag tag-blue" style="padding:4px 9px;">更新截至 2026-12-20</span>
+          <span class="tag tag-red" style="padding:4px 9px;">最新审查通报：12.16 邱江(65虎) · 12.12 卢小青(64虎) · 12.06 孟庆丰(63虎) · 12.02 沈晓明</span>
         </div>
       </div>
 
       <div class="sub-jump-bar" style="justify-content:space-between;">
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           <span style="color:var(--text-muted); font-weight:700;">📌 页内导航：</span>
-          <span class="sub-jump-link" id="overviewJumpDossiers" style="background:rgba(245,158,11,0.14); color:#fde68a; border-color:rgba(245,158,11,0.38);" onclick="switchPage('dossiers')">📚 67份专题报告中心 (00–67表) →</span>
+          <span class="sub-jump-link" id="overviewJumpDossiers" style="background:rgba(245,158,11,0.14); color:#fde68a; border-color:rgba(245,158,11,0.38);" onclick="switchPage('dossiers')">📚 68份专题报告中心 (00–69表) →</span>
           <span class="sub-jump-link" onclick="scrollToAnchor('anchor-yuan-spotlight')">袁家军79分观察</span>
           <span class="sub-jump-link" onclick="scrollToAnchor('anchor-spotlight-hub')">📑 专题报告导读</span>
           <span class="sub-jump-link" onclick="scrollToAnchor('anchor-watchlist')">重点官员观察榜</span>
@@ -1788,10 +1789,11 @@
 
       <div id="overviewRecentShelf" class="overview-recent-shelf">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.6px; color:var(--text-sub);">
-          <span>🗂️ <strong style="color:#e2e8f0;">近期新增专题报告一键直达索引（第44–67表）</strong>：点击任一词条直接打开对应专报弹窗</span>
+          <span>🗂️ <strong style="color:#e2e8f0;">近期新增专题报告一键直达索引（第44–69表）</strong>：点击任一词条直接打开对应专报弹窗</span>
           <span style="color:#93c5fd; cursor:pointer; font-weight:600;" onclick="toggleOverviewRecentShelf(document.getElementById('overviewRecentShelfChip'))">收起面板 ▲</span>
         </div>
         <div class="overview-recent-grid">
+          <span class="sub-jump-link" style="background:rgba(245,158,11,0.22); color:#fde68a; border-color:rgba(245,158,11,0.58);" onclick="openMinmetalsNexusModal()">⛏️ 第69表新增专题：中国五矿政商脉络·国文清投案·任珠峰87分双线预警 & 五矿信托175亿SPV化险 →</span>
           <span class="sub-jump-link" style="background:rgba(56,189,248,0.2); color:#bae6fd; border-color:rgba(56,189,248,0.58);" onclick="openDiplomaticPurgeModal()">🌐 第67表新增专题：外交系统人事调整(秦刚vs刘建超)·国安部李谦空降驻部纪检·刘海星/孙卫东双向卡位 →</span>
           <span class="sub-jump-link" style="background:rgba(234,179,8,0.2); color:#fef08a; border-color:rgba(234,179,8,0.58);" onclick="openEverbrightCorruptionModal()">⚡ 第66表新增专题：光大集团两任董事长获刑与券商MPS 52亿·信托63.9亿违贷·香港光控五大窝案 →</span>
           <span class="sub-jump-link" style="background:rgba(244,63,94,0.2); color:#fecdd3; border-color:rgba(244,63,94,0.55);" onclick="openZhongzhiEmpireCollapseModal()">🏛️ 第65表新增专题：中植系万亿崛起到4600亿元债务危机·316企破产与中融信托破产终局 →</span>
@@ -1826,10 +1828,10 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card red clickable" onclick="openMengQingfengCaseModal()">
-          <div class="kpi-label">近期审查通报 · 二十大以来被查中管干部库</div>
-          <div class="kpi-val">卢小青 · 孟庆丰 · 沈晓明等 70+人</div>
-          <div class="kpi-sub"><strong>12.12江西卢小青 · 12.06公安部孟庆丰</strong> · 12.02沈晓明 · 11.24陈吉宁 →</div>
+        <div class="kpi-card red clickable" onclick="switchPage('cases')">
+          <div class="kpi-label">2026年内落马中管干部（截至12.20）</div>
+          <div class="kpi-val">65 虎 · 邱江 / 卢小青</div>
+          <div class="kpi-sub"><strong>12.16吉林邱江(65) · 12.12江西卢小青(64)</strong> · 12.18张灼华/梁潮平移送司法 →</div>
         </div>
         <div class="kpi-card amber clickable" onclick="openYuanDeepDiveModal()">
           <div class="kpi-label">本期重点校准：袁家军观察分</div>
@@ -2789,19 +2791,19 @@
     <section id="page-dossiers" class="page-section">
       <div class="section-header">
         <div>
-          <div class="section-title">📚 专题报告中心（全站 67 份专题报告 · 对齐云端主库 00–67 表）</div>
-          <div class="section-desc">将全站 67 份深度剖析专报（最新并入第67专报《外交外事系统人事调整与国安系双向接管及二十一大接班沙盘》、第66专报《光大集团五大窝案与26.4亿MPS和解善后》及第65专报《中植系4600亿元债务危机与同代财富金控大案谱》）按四大赛道与七大专题簇统一归档；每份专报直链对应 Google Sheet 分表，支持「全文详尽 / 核心摘要」双模式与左右同屏横评。</div>
+          <div class="section-title">📚 专题报告中心（全站 68 份专题报告 · 对齐云端主库 00–69 表）</div>
+          <div class="section-desc">将全站 68 份深度剖析专报（最新并入第69表《中国五矿政商脉络与国文清案及五矿信托化险穿透》、第67专报《外交外事系统人事调整与国安系双向接管及二十一大接班沙盘》及第66专报《光大集团五大窝案与26.4亿MPS和解善后》）按四大赛道与七大专题簇统一归档；每份专报直链对应 Google Sheet 分表，支持「全文详尽 / 核心摘要」双模式与左右同屏横评。</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <div class="modal-mode-switch" title="在专报卡片矩阵与双专报左右同屏对比台之间切换">
-            <button type="button" class="mode-seg-btn active" id="hubViewGridBtn" onclick="switchDossierHubSubMode('grid')">🗂️ 专报卡片库 (34份)</button>
+            <button type="button" class="mode-seg-btn active" id="hubViewGridBtn" onclick="switchDossierHubSubMode('grid')">🗂️ 专报卡片库 (68份)</button>
             <button type="button" class="mode-seg-btn" id="hubViewCompareBtn" onclick="switchDossierHubSubMode('compare')">⚖️ 双专报左右同屏对比台</button>
           </div>
           <div class="modal-mode-switch" title="设置点击打开专报时的默认阅读模式">
             <button type="button" class="mode-seg-btn active" id="hubDefaultFullBtn" onclick="setModalReadingMode('full')">📖 默认：全文详尽</button>
             <button type="button" class="mode-seg-btn" id="hubDefaultSummaryBtn" onclick="setModalReadingMode('summary')">📑 默认：摘要折叠</button>
           </div>
-          <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1AkN7R7JbOSb8BgBLkn8J4GxIhEFeKwZfcPB8w1_Yrjs/edit" target="_blank" rel="noopener" style="text-decoration:none;">☁️ 打开云端主库 (00–67表) ↗</a>
+          <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1AkN7R7JbOSb8BgBLkn8J4GxIhEFeKwZfcPB8w1_Yrjs/edit" target="_blank" rel="noopener" style="text-decoration:none;">☁️ 打开云端主库 (00–69表) ↗</a>
         </div>
       </div>
 
@@ -3188,7 +3190,7 @@
           <div class="section-desc">按“党政/监管决策层 → 国央企与地方城投平台 → 银行投行/政府引导基金通道 → 民营巨头/白手套/公众人物”四级传导结构，厘清42条核心政商生态链（最新并入【新质生产力：大基金三期3440亿/1218亿创投引导/空天低空/具身智算链】与【建万基金80/20隔离与上交所50亿持有型ABS防火墙链】）</div>
         </div>
         <div class="compact-dossier-toolbar">
-          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('all', null);">📚 专题报告中心 (全站67份)</button>
+          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('all', null);">📚 专题报告中心 (全站68份)</button>
           <button type="button" class="btn" id="biznetShelfToggleBtn" onclick="toggleInlineShelf('biznetDossierShelf', this)" data-count="17">▾ 本栏关联专报抽屉 (17份)</button>
           <input type="text" id="biznetSearchInput" placeholder="搜索湖南、湘潭化债、麓谷三安、月之暗面Kimi..." oninput="renderBizNet()" style="padding:6px 11px; background:var(--bg-input); border:1px solid var(--border); border-radius:7px; color:#fff; font-size:12px; width:245px;">
         </div>
@@ -3420,7 +3422,7 @@
           <div class="section-desc">客观穿透恒大、万科、珠海华发、世茂、泛海、万达、华夏幸福、泰禾、佳兆业/富力、碧桂园/融创十大样本背后的“地方主官旧改网、纯国企小马拉大车、港澳统战身份背书、金融机构涉案高管与央企外资接盘局”</div>
         </div>
         <div class="compact-dossier-toolbar">
-          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('realestate_hk', null);">📚 专题报告中心 (全站67份)</button>
+          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('realestate_hk', null);">📚 专题报告中心 (全站68份)</button>
           <button type="button" class="btn" id="realestateShelfToggleBtn" onclick="toggleInlineShelf('realestateDossierShelf', this)" data-count="12">▾ 本栏关联专报抽屉 (12份)</button>
           <input type="text" id="reSearchInput" placeholder="搜索珠海华发、世茂、许家印、万科..." oninput="renderRealEstate()" style="padding:6px 11px; background:var(--bg-input); border:1px solid var(--border); border-radius:7px; color:#fff; font-size:12px; width:235px;">
         </div>
@@ -3731,7 +3733,7 @@
           <div class="section-desc">收录20组金融机构与长期资本专题案例、6.56万亿政府引导基金审计追偿案例，并整合【城投产投化债务压力测试器】与【国资S基金/并购六条四路径退出测算器】（联动第33表）</div>
         </div>
         <div class="compact-dossier-toolbar">
-          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('ins_lp', null);">📚 专题报告中心 (全站67份)</button>
+          <button type="button" class="btn btn-amber" onclick="switchPage('dossiers'); filterDossierHub('ins_lp', null);">📚 专题报告中心 (全站68份)</button>
           <button type="button" class="btn" id="oligarchsShelfToggleBtn" onclick="toggleInlineShelf('oligarchsDossierShelf', this)" data-count="12">▾ 本栏关联专报抽屉 (12份)</button>
           <input type="text" id="oligarchLocalSearch" placeholder="筛选机构/企业家/关联官员..." oninput="renderOligarchs()" style="padding:6px 11px; background:var(--bg-input); border:1px solid var(--border); border-radius:7px; color:#fff; font-size:12px; width:210px;">
         </div>
@@ -3906,7 +3908,7 @@
           <div class="section-desc">贯通「顶层家族/监管权力源 → 红二代央企与国开/中金摇篮 → 离岸代理PE买断巨头 → 六类专职代理人资本网络 → 一二级资本市场七大套利变现通道」，严格区分生效判决、工商披露与传闻边界（截至2026.11）</div>
         </div>
         <div class="compact-dossier-toolbar">
-          <button type="button" class="btn btn-amber" id="wgDossierHubJumpBtn" onclick="switchPage('dossiers'); filterDossierHub('pe_tech', null);">📚 专题报告中心 (全站67份)</button>
+          <button type="button" class="btn btn-amber" id="wgDossierHubJumpBtn" onclick="switchPage('dossiers'); filterDossierHub('pe_tech', null);">📚 专题报告中心 (全站68份)</button>
           <button type="button" class="btn" id="wgShelfToggleBtn" onclick="toggleInlineShelf('princelingsDossierShelf', this)" data-count="10">▾ 本栏关联专报抽屉 (10份)</button>
           <input type="text" id="wgSearchInput" placeholder="搜索家族、白手套、战配股、荣智健、肖建华、海航、博裕..." oninput="renderPrincelings()" style="padding:6px 11px; background:var(--bg-input); border:1px solid var(--border); border-radius:7px; color:#fff; font-size:12px; width:275px;">
         </div>
@@ -3914,7 +3916,7 @@
       <div id="princelingsDossierShelf" class="inline-dossier-shelf">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.6px; color:var(--text-sub);">
           <span>📂 <strong>权贵家族·白手套金控与并购基金代表人物关联专题报告</strong>（点击任一卡片即刻打开专报，支持弹窗内前进/后退）：</span>
-          <span style="color:#93c5fd; cursor:pointer; font-weight:600;" onclick="switchPage('dossiers')">前往专报中心查看全部67份专报与指标矩阵 →</span>
+          <span style="color:#93c5fd; cursor:pointer; font-weight:600;" onclick="switchPage('dossiers')">前往专报中心查看全部68份专报与指标矩阵 →</span>
         </div>
         <div class="inline-shelf-grid">
           <button class="btn" style="border-color:rgba(244,63,94,0.6);color:#fecdd3;background:rgba(244,63,94,0.18);" onclick="openZhongzhiEmpireCollapseModal()">🏛️ 解直锟“中植系”4600亿元债务危机：借道央企混改增信·四大财富非吸·316企与中融信托破产专报 (第65表)</button>
@@ -4094,6 +4096,61 @@
 // ==========================================
 const DB = {
   cases: [
+    {
+      id: "case-qiujiang-jl-yn-20261216",
+      archiveCode: "E-20261216-01 / EV-20261216-01",
+      name: "【12.16近期通报 · 2026年第65虎】邱江案：吉林省委常委、统战部部长任上被查（曾深耕云南交通与省府/省委28年）",
+      role: "吉林省委常委、统战部部长（2025–2026.12）；曾任云南省公路开发投资公司董事长、云南省副省长、云南省委常委（秘书长、统战部部长）（男，仡佬族，1972.08生，54岁，贵州务川人）",
+      date: "2026-12-16 11:00 中央纪委国家监委网站与新华社官宣纪律审查和监察调查 / 2026-12-18 吉林省委常委会通报拥护决定",
+      category: "地方实权大员",
+      statusTag: "2026.12.16 立案审查 · 年内第65虎",
+      tagColor: "tag-red",
+      summary: "【档案编号 E-20261216-01】据中央纪委国家监委网站与新华社2026年12月16日11时通报：吉林省委常委、统战部部长邱江涉嫌严重违纪违法，目前正接受中央纪委国家监委纪律审查和监察调查。邱江现年54岁，系2026年第65名官宣落马的中管干部；此前在云南工作逾28年（长期任职交通厅与云南公投，后升副省长、省委常委），2025年跨省调任吉林。12月18日吉林省委书记黄强主持召开省委常委会通报此案并表态拥护党中央决定。",
+      tier1: "【1级：官方立案通报】中央纪委国家监委纪律审查和监察调查（截至2026-12-20仅发布立案通报，尚未披露具体案由、涉案时间段及涉案地区）。财新统计确认邱江为2026年公布的第65名落马中管干部（继12.12卢小青第64虎后仅隔4天）。",
+      tier2: "【2级：跨省履历与云南交通城投旧账观察】公开履历显示，邱江1997年7月参加工作后深耕云南交通系统与云南省公路开发投资有限责任公司（党委书记、董事长），后任云南省交通厅、副省长及省委常委（秘书长、统战部长）；2025年跨省调任吉林省委常委、统战部长。近期云南官场（原书记王宁/原省长王予波11.06双双转岗全国人大、昆明窝案倒查）亦处于持续关注窗口。",
+      tier3: "【3级：证据边界与后续观测点】严守一级证据边界：在官方公布双开通报前，尚无法判断邱江案发于云南交通/公投/省府任期还是吉林任期，亦无证据指向其与特定在任高层存在直接案情关联，须以中央纪委后续通报为准。",
+      sources: [
+        { title: "新华网/中央纪委国家监委：吉林省委常委、统战部部长邱江接受审查调查(2026.12.16)", url: "https://www.news.cn/20261216/a9e143f77b58474fa5b48de4bcd40088/c.html" },
+        { title: "财新网：深耕云南28年 54岁吉林省委统战部长邱江落马(2026.12.16)", url: "https://china.caixin.com/2026-12-16/102515935.html" },
+        { title: "澎湃新闻：吉林省委常委会通报拥护对邱江审查调查的决定(2026.12.18)", url: "https://www.thepaper.cn/newsDetail_forward_34731896" }
+      ]
+    },
+    {
+      id: "case-zhangzhuohua-liangchaoping-20261218",
+      archiveCode: "E-20261218-01 / EV-20261218-01",
+      name: "【12.18移送司法】张灼华（被开除公职）& 梁潮平（被开除党籍）：同日两虎处分移送检察机关",
+      role: "湖南省政协原副主席、南华大学原校长张灼华（农工党） ｜ 中国民航局原党组成员、纪检组组长梁潮平",
+      date: "2026-12-18 新华社发布国家监委与中央纪委国家监委处分通报",
+      category: "政法与中央部委",
+      statusTag: "2026.12.18 开除公职/党籍 · 移送司法",
+      tagColor: "tag-red",
+      summary: "【档案编号 E-20261218-01】新华社2026年12月18日通报两虎处分并移送司法：① 湖南省政协原副主席、南华大学原校长张灼华（民主党派，2026.07.03被查）被国家监委给予开除公职处分，通报指出其不落实“党委领导下的校长负责制”、请托获取学术称号、在工程承揽及设备采购等方面收受巨额财物并涉嫌贪污受贿；② 中国民航局原党组成员、纪检组组长梁潮平被中央纪委国家监委开除党籍并取消待遇，通报指出其搞迷信活动、执纪违纪、违规通过民间借贷获取大额回报、在项目承揽与土地获取方面受贿并涉嫌利用影响力受贿犯罪。",
+      tier1: "【1级：国家监委/中纪委正式处分定性】二人涉嫌犯罪问题均已移送检察机关依法审查起诉，所涉财物一并移送。张灼华因系农工党成员，仅作出政务处分（开除公职）；梁潮平系退休纪检干部，作出开除党籍并取消享受待遇处分。",
+      tier2: "【2级：行业与地方联动线索】张灼华案叠加湖南本土高校与政协系统反腐（继中南大学原校长张尧学、省政协原主席李微微等之后）；梁潮平案呼应民航系统执纪监管及机场建设工程土地审批领域倒查。",
+      tier3: "【3级：证据边界】具体受贿/贪污金额、同案人员及最终量刑须待检方公诉与法院一审公开宣判确认。",
+      sources: [
+        { title: "人民网/新华社：湖南省政协原副主席张灼华严重职务违法被开除公职(2026.12.18)", url: "http://society.people.com.cn/n1/2026/1218/c1008-40854077.html" },
+        { title: "人民网/新华社：中国民航局原党组成员、纪检组组长梁潮平被开除党籍(2026.12.18)", url: "http://society.people.com.cn/n1/2026/1218/c1008-40854078.html" },
+        { title: "财新网：不落实“党委领导下的校长负责制” 南华大学原校长张灼华被移送司法(2026.12.18)", url: "https://china.caixin.com/2026-12-18/102516881.html" }
+      ]
+    },
+    {
+      id: "case-caidianwei-hn-20261218",
+      archiveCode: "E-20261218-02 / EV-20261218-02",
+      name: "【12.18湖南国企双开】蔡典维案：湖南建设投资集团原党委书记、董事长被“双开”移送司法",
+      role: "湖南建设投资集团有限责任公司原党委书记、董事长（省管国企一把手）",
+      date: "2026-12-18 湖南省纪委监委通报双开并移送司法",
+      category: "地方实权大员",
+      statusTag: "2026.12.18 双开 · 移送司法",
+      tagColor: "tag-amber",
+      summary: "【档案编号 E-20261218-02】新华社长沙2026年12月18日电，湖南省纪委监委通报对湖南建设投资集团原党委书记、董事长蔡典维开除党籍和公职并移送司法。通报指控其转移、隐匿证据对抗组织审查；隐瞒不报个人有关事项、违规为他人晋升谋利；利用职务便利为他人在政府奖补资金支持、工程项目承揽、干部人事调整等方面谋利并收受巨额财物。",
+      tier1: "【1级：省纪委监委官方双开通报】蔡典维案体现湖南省属基建与城建龙头平台“奖补资金+工程承揽+人事提拔”链条的持续出清，已移送检察机关审查起诉。",
+      tier2: "【2级：湖南政商生态观察】湖南建投系当地最大省属建筑施工与城建平台之一；联动观察12.02湖南省委原书记沈晓明落马后当地国资工程与招投标体系整改动态。",
+      tier3: "【3级：证据边界】截至2026-12-20无官方通报指认蔡典维案直接牵涉沈晓明或其他中管干部，严禁主观绑定。",
+      sources: [
+        { title: "解放日报/上观新闻（引述新华社）：湖南建投原董事长蔡典维被“双开”(2026.12.18)", url: "https://www.jfdaily.com/news/detail?id=1233018" }
+      ]
+    },
     {
       id: "case-luxiaoqing-jx-20261212",
       archiveCode: "E-20261212-01 / EV-20261212-01",
@@ -4773,8 +4830,8 @@ const DB = {
       level: "极高危预警（12.12同批换届卸任江西常委卢小青仅隔20天被查 · 56岁去向悬空 + 五矿/江西双线承压）",
       color: "#ef4444",
       subScores: { f1: 93, f2: 89, f3: 82, f4: 88, f5: 68 },
-      factors: "【12.12重大同步预警】与任珠峰同日（2026.11.22）在江西省委换届中卸任常委且去向未公布的卢小青（58岁，原宣传部长/原省国资委主任），已于12月12日官宣被查（仅隔20天），高度印证“11.22盛年退出常委+静默期”的高危范式；【人事异常】56岁盛年11.11辞常务副省长、11.22退省委常委，满月仍无新职官宣；【双线密集涉案】五矿老上司国文清(07.31主动投案) + 江西两任省长易炼红(02月)/叶建春(08月)及常委李伟(05月)/卢小青(12.12)连环落马；【证据边界】截至2026.12.12尚无针对任珠峰本人的中纪委官方立案通报",
-      detail: "【2026-12-12风险上调：84分→87分（极高危预警）】12月12日中纪委通报江西省委原常委、宣传部原部长卢小青被查，标志着11月22日江西省委十六届一次全会换届中两位未连任且无新职去向的盛年常委（卢小青58岁、任珠峰56岁）已有其一在20天内正式通报被查。叠加2026年江西官场（易炼红、李伟、叶建春、卢小青）与五矿系（国文清主动投案）双线持续收网，任珠峰短期面临极高不确定性；仍严守一级证据边界，截至12月12日尚无针对其本人的官方通报，继续盯紧12月下旬至2027年1月江西两会窗口期。",
+      factors: "【12.12重大同步预警】与任珠峰同日（2026.11.22）在江西省委换届中卸任常委且去向未公布的卢小青（58岁，原宣传部长/原省国资委主任），已于12月12日官宣被查（仅隔20天），高度印证“11.22盛年退出常委+静默期”的高危范式；【人事异常】56岁盛年11.11辞常务副省长、11.22退省委常委，满月仍无新职官宣；【双线密集涉案】五矿老上司国文清(07.31主动投案) + 江西两任省长易炼红(02月)/叶建春(08月)及常委李伟(05月)/卢小青(12.12)连环落马；【L3 量化观察 · 证据边界】截至2026.12.20尚无针对任珠峰本人的中纪委官方立案通报",
+      detail: "【2026-12-12风险上调：84分→87分（极高危预警）】12月12日中纪委通报江西省委原常委、宣传部原部长卢小青被查，标志着11月22日江西省委十六届一次全会换届中两位未连任且无新职去向的盛年常委（卢小青58岁、任珠峰56岁）已有其一在20天内正式通报被查。叠加2026年江西官场（易炼红、李伟、叶建春、卢小青）与五矿系（国文清主动投案）双线持续收网，任珠峰短期面临极高不确定性；仍严守一级证据边界，截至2026-12-20尚无针对其本人的官方通报，继续盯紧12月下旬至2027年1月江西两会窗口期。",
       sourceUrl: "https://finance.sina.cn/2026-11-23/detail-inizsuwe5546212.d.html?vt=4"
     },
     {
@@ -5373,7 +5430,40 @@ DB.risks.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 // 2. FULL 20TH CONGRESS FALLEN OFFICIALS DIRECTORY (66 VERIFIED ENTRIES)
 // ==========================================
 const TWENTIETH_FALLEN_DIRECTORY = [
-  // 最新置顶核心档案（2026.12.06 公安部原副部长孟庆丰被查 & 12.02 沈晓明落马 & 11.24 陈吉宁任上落马）
+  // 最新置顶核心档案（2026.12.16 邱江第65虎 · 12.12 卢小青第64虎 · 12.18 张灼华/梁潮平移送司法）
+  {
+    name: "邱江",
+    isTopBreaking: true,
+    caseId: "case-qiujiang-jl-yn-20261216",
+    rank: "重点中管/央企金融",
+    role: "吉林省委常委、统战部部长；曾任云南省公投董事长、云南省副省长、省委常委（1972.08生 · 档案号 E-20261216-01）",
+    faction: "云南交通城投28年履历 / 跨省调任吉林线",
+    status: "2026.12.16 11:00 官宣接受中央纪委国家监委纪律审查和监察调查（2026年第65虎）",
+    ties: "深耕云南交通厅、云南省公路开发投资有限责任公司与云南省府/省委常委班子28年，2025年跨省调任吉林；官方案由待后续双开通报披露",
+    url: "https://www.news.cn/20261216/a9e143f77b58474fa5b48de4bcd40088/c.html"
+  },
+  {
+    name: "卢小青",
+    isTopBreaking: true,
+    caseId: "case-luxiaoqing-jx-20261212",
+    rank: "重点中管/央企金融",
+    role: "江西省委原常委、宣传部原部长，曾任江西省副省长、省国资委主任、华润江中董事长（1968.09生 · 档案号 E-20261212-01）",
+    faction: "江西省属国资医药 / 江西主政线",
+    status: "2026.12.12 17:06 官宣接受中央纪委国家监委审查调查（2026年第64虎 · 卸任常委20天被查）",
+    ties: "二十大以来曾任职江西的落马中管干部升至11人居各省之首；11.22换届同日退常委的任珠峰仍无新职（87分L3预警）",
+    url: "http://society.people.com.cn/n1/2026/1212/c1008-40850117.html"
+  },
+  {
+    name: "张灼华 & 梁潮平",
+    caseId: "case-zhangzhuohua-liangchaoping-20261218",
+    rank: "重点中管/央企金融",
+    role: "湖南省政协原副主席、南华大学原校长张灼华（农工党） ｜ 中国民航局原党组成员、纪检组组长梁潮平",
+    faction: "湖南高校政协线 ｜ 民航纪检系统",
+    status: "2026.12.18 张灼华被国家监委开除公职、梁潮平被中纪委开除党籍，二人均移送司法（L1）",
+    ties: "张灼华涉不落实“党委领导下的校长负责制”及工程设备受贿/贪污；梁潮平涉执纪违纪、项目承揽与土地获取受贿",
+    url: "http://society.people.com.cn/n1/2026/1218/c1008-40854077.html"
+  },
+  // 2026.12.06 公安部原副部长孟庆丰被查 & 12.02 沈晓明落马 & 11.24 陈吉宁任上落马
   {
     name: "孟庆丰",
     isTopBreaking: true,
@@ -7106,7 +7196,7 @@ const REALESTATE_DATA = [
     polForces: "辽宁原省长/司法部长唐一军（助许家印控股盛京银行留下逾千亿烂账，2026.02判无期）；贵州原书记孙志刚（引进恒大扶贫并拖累贵州银行30亿坏账，判死缓终身监禁）；广州历任城建主官（万庆良、张硕辅、郭永航）；重庆金控通道（黄奇帆时期渝富/三峡担保）（注：以上高官各自涉案，官方未通报黄奇帆具体案由，亦无司法判决认定傅政华/孙力军为恒大“保护伞”）。",
     finForces: "光大集团两任董事长唐双宁（判12年）与李晓鹏（判15年）；中信银行原行长孙德顺（死缓终身监禁）；银监会原副主席蔡鄂生（死缓）；中国银行原董事长刘连舸；香港“大D会”富豪圈（刘銮雄、郑家纯、张松桥）早期认购美元债输血。",
     mechanism: "许家印通过全国政协常委光环、天价足球金元外交与“结对帮扶政绩工程”绑定多省一把手，左手低价拿地虚增5641亿收入欺诈发债，右手违规套取盛京银行授信等地方城商行与国有大行表外授信，并通过境外高息分红向家族转移巨额资产。",
-    outcome: "2026.08.20深圳中院判处许家印无期徒刑、恒大集团罚金88.2亿及恒大地产罚金70亿（合计158.2亿，依法退赔损失优先于罚金没收）；债权求偿极度分化：境内保交楼优先，放贷银行已强执划扣恒大物业134亿质押存单（11.26港交所公开谴责许家印等7人），境外清盘人截至2026.09累计变现约34.22亿港元（约4.4亿美元），并于2026.12.07正式以40.26亿港元（均价约0.73港元/股）向太盟PAG完成恒大物业51.016%股权交割（11.27恒大汽车收港交所除牌决定）。",
+    outcome: "2026.08.20深圳中院判处许家印无期徒刑、恒大集团罚金88.2亿及恒大地产罚金70亿（合计158.2亿，依法退赔损失优先于罚金没收）；债权求偿极度分化：境内保交楼优先，放贷银行已强执划扣恒大物业134亿质押存单（11.26港交所公开谴责许家印等7人），境外清盘人截至2026.09累计变现约34.22亿港元（约4.4亿美元），并于2026.12.07正式以40.26亿港元（均价约0.73港元/股）向太盟PAG完成恒大物业51.016%股权交割；恒大汽车(00708.HK)已于2026.12.14上午9时正式从港交所取消上市地位（L1）。",
     url: "https://www.court.gov.cn/fabu/xiangqing/509281.html",
     sourceTitle: "最高人民法院：恒大集团、许家印案一审宣判(2026.08.20)"
   },
@@ -7115,12 +7205,12 @@ const REALESTATE_DATA = [
     cat: "criminal",
     hasVankeModal: true,
     name: "2. 万科集团（祝九胜刑拘 / 辛杰被查 / 郁亮疑似失联 / 徐恩利换帅 · 混合所有制标杆密集涉案）",
-    tag: "Q1-Q3亏239.4亿 · 12月启动二次展期三年",
+    tag: "Q1-Q3亏239.4亿 · 12.17惠誉降RD · MTN005待表决",
     tagColor: "tag-red",
     polForces: "广东与深圳政商圈：“宝万之争”时期由广东省及深圳市委行政协调拍板深圳地铁664亿高位接盘华润与恒大所持股份（注：2017接盘窗口期广东原省长马兴瑞2026公诉、前大股东华润宋林判14年；2021年后主政深圳/前海的覃伟中被查、王守睿投案系不同时段，且均无官方通报涉万科交易）；双方深度捆绑34个深圳TOD项目（占深铁上盖开发体量约90%）。",
     finForces: "深圳市地铁集团（664亿股权款 + 截至2026.06末借款余额340.96亿及7月9.27亿，其中293.21亿须万物云股权与物业足额抵质押，总敞口超1014亿元）、博商资产管理（“影子万科”表外非标资金池）、鹏金所（违约出险7–8亿对内自融）。",
     mechanism: "国资大股东提供信用背书，而内部职业经理人通过员工跟投、体外影子平台（博商资管/鹏鼎创盈/鹏金所）搭建高息过桥与利润腾挪池；2025全年巨亏885.6亿、2026上半年再亏149.5亿（开发结算毛利率跌至5.1%，一年内短债1788.6亿 vs 现金590.5亿），引爆国资流失倒查与影子银行清算。",
-    outcome: "辛杰2025.09开会被带走、祝九胜2025.10被采取刑事强制措施、郁亮2026.01退休20天后疑似失联；2026.07.31完成换届由深圳国资徐恩利任董事长、黄宇任总裁；2026.09.16郁亮被限高；10.29三季报前三季归母净亏239.44亿、货币资金降至524.5亿（2025+2026Q1–Q3累亏1,125亿）；12.03–07首批展期债22万科MTN004/MTN005启动二次展期三年（5%先付+95%展至2029.12，MTN004于12.10表决截止）。",
+    outcome: "辛杰2025.09开会被带走、祝九胜2025.10被采取刑事强制措施、郁亮2026.01退休20天后疑似失联；2026.07.31完成换届由深圳国资徐恩利任董事长、黄宇任总裁；10.29三季报前三季归母净亏239.44亿；12.11“22万科MTN004”（剩11.988亿）三年二展议案遭0票同意否决、仅获30个工作日宽限期（至2027-01-27）；12.16“22万科MTN005”（22.18亿）披露兑付5%+展期3年+30工作日宽限期议案（12.21开会/12.23截止表决）；12.17惠誉因MTN004到期未偿付将万科主体评级自CC下调至RD（限制性违约，L1）。",
     url: "https://www.wenxuan.news/fc/23728.html",
     sourceTitle: "文轩财经：万科2026半年报亏149.5亿与1789亿短债解析"
   },
@@ -8850,8 +8940,13 @@ const VANKE_DEEP_DIVE = {
     },
     {
       date: "2026.07.31–08.27 · 徐恩利换帅与中报续亏149.5亿",
-      event: "7月31日完成董事会换届，51岁深圳国资老将徐恩利当选新任董事长、黄宇任总裁，6名非独董全由深圳国资主导；8月27日披露半年报净亏149.5亿元；9月16日郁亮被限制高消费；10月29日三季报前三季归母净亏扩至239.44亿元、货币资金降至524.5亿元；12月3日–7日首批展期债22万科MTN004(剩11.988亿，12.10表决截止)及22万科MTN005被迫启动二次展期三年（先付5%、95%展至2029.12）。",
+      event: "7月31日完成董事会换届，51岁深圳国资老将徐恩利当选新任董事长、黄宇任总裁，6名非独董全由深圳国资主导；8月27日披露半年报净亏149.5亿元；9月16日郁亮被限制高消费；10月29日三季报前三季归母净亏扩至239.44亿元、货币资金降至524.5亿元。",
       url: "https://companies.caixin.com/2026-08-01/102470366.html"
+    },
+    {
+      date: "2026.12.11–12.17 · MTN004二展被否、惠誉降RD与MTN005表决前夜",
+      event: "12月11日“22万科MTN004”（剩11.988亿元）三年再展期议案遭0票同意/80.07%反对否决，仅以90.01%压线通过30个工作日宽限期（至2027-01-27）；12月16日“22万科MTN005”（22.18亿元，12.28到期）披露兑付5%+展期3年+30工作日宽限期议案（12.21开会/12.23截止表决）；12月17日惠誉因MTN004到期未偿付将万科主体评级自CC下调至RD（限制性违约，L1）。",
+      url: "https://www.fitchratings.com/research/zh-cn/corporate-finance/fitch-downgrades-china-vanke-to-rd-17-12-2026"
     }
   ],
   polRisks: [
@@ -14442,6 +14537,11 @@ function renderOverview() {
   `).join("");
 
   const timeline = [
+    { date: "2026-12-18", name: "张灼华/梁潮平移送司法 · 蔡典维双开 · 许昆林当选辽宁书记 · 晶存科技(+43.58%) · BIS 47实体 · 金监新规", role: "反腐司法 / 二十一大地方换届 / 半导体IPO / 出口管制 / 金融监管", event: "【L1/L2】国家监委开除湖南省政协原副主席张灼华公职、中纪委开除民航局原纪检组长梁潮平党籍（均移送司法）；湖南建投原董事长蔡典维双开。许昆林当选辽宁省委书记（吴春耕等4人新任常委）。深圳存储芯片厂晶存科技(06800.HK)港交所上市收313港元(+43.58%，市值334.28亿港元)。美国BIS最终规则(FR 2026-26009)新增47个实体(跨12目的地，涉AI芯片转运)。金融监管总局发布《银行保险机构金融消费投诉处理管理办法》(六章53条，2027-04-01施行)。", net: "湖南高校与国企联动出清、东北换届、AI算力供应链与境外上市双主线", url: "http://society.people.com.cn/n1/2026/1218/c1008-40854077.html" },
+    { date: "2026-12-17", name: "惠誉下调万科至 RD · 中央农村工作会议 · 张国清调研浦东 · 吴清座谈会", role: "房企化债 / 宏观三农 / 上海科创 / 证监会", event: "【L1】惠誉因万科未偿付12.15到期的约12亿元境内债本息，将万科长期主体评级自CC下调至RD（限制性违约）。12.17–18中央农村工作会议在京召开（李强讲话）。张国清12.15–17调研上海“五个中心”及浦东罗氏/华虹，强调集成电路/生物医药/AI三大产业。证监会主席吴清在京召开专家企业家座谈会。", net: "房企信用重估、2027三农与资本市场稳预期部署", url: "https://www.fitchratings.com/research/zh-cn/corporate-finance/fitch-downgrades-china-vanke-to-rd-17-12-2026" },
+    { date: "2026-12-16", name: "邱江 (吉林省委常委、统战部长) 落马 · 22万科MTN005二展议案披露", role: "年内第65虎 (54岁，深耕云南28年) ｜ 万科22.18亿中票", event: "【L1】12.16 11时中纪委通报吉林省委常委、统战部部长邱江任上被查（2026年第65虎，12.18吉林省委常委会表态拥护）。同日交行披露22万科MTN005(余额22.18亿，12.28到期)议案：拟兑付5%本金、剩余展期3年并增设30工作日宽限期（12.21开会/12.23表决截止）。", net: "云南交通公投旧账观察、万科债市表决窗口", url: "https://www.news.cn/20261216/a9e143f77b58474fa5b48de4bcd40088/c.html" },
+    { date: "2026-12-15", name: "海光发布深算四号 · DeepSeek披露昇腾联合训练 · 10Y国债破1.5%", role: "国产AI算力 / 债市宏观", event: "【L1/L2】12.14晚DeepSeek官宣V4.1-Flash-1214由英伟达GPU与华为昇腾950DT联合训练完成（昇腾2026发货破100万片）；12.15海光信息在HAIC 2026正式发布深算四号(DCU-4G，288GB显存并已送样)；同期10年期国债收益率下破1.5%关口，华发多只信用债二级大幅波动。", net: "国产算力软硬协同放量、利率新低与国企信用分层", url: "https://app.xinhuanet.com/news/article.html?articleId=202612173c2f4731d30e4dc3a62ef0d83ba30db5" },
+    { date: "2026-12-14", name: "恒大汽车正式除牌 · 于立军正部履新全国工商联 · 习近平迈阿密G20", role: "房企出清 / 中央部委人事 / 大国外交", event: "【L1】12.14上午9时港交所正式取消恒大汽车(00708.HK)上市地位。全国工商联官网更新：原四川省委副书记于立军任中央统战部副部长、全国工商联党组书记（正部长级），12.19兼任常务副主席。另12.13–16习近平赴美迈阿密出席G20第21次峰会并同特朗普年内第4次会晤。", net: "出险房企离岸壳出清、民营经济统战换届衔接(2027 Q4十四大)", url: "https://www.hkex.com.hk/chi/market/sec_tradinfo/tradarng/tradarng_news/currentmonth/c708a_261211.htm" },
     { date: "2026-12-12", name: "卢小青 (江西省委原常委、宣传部原部长) 官宣被查", role: "58岁 · 原江中制药/华润江中董事长 · 江西省国资委原主任 · 原副省长", event: "12月12日17时中央纪委国家监委通报卢小青涉嫌严重违纪违法接受纪律审查和监察调查；距其11月22日江西省委十六届一次全会换届卸任省委常委仅20天，系2026年江西易炼红(02月)、李伟(05月)、叶建春(08月)后又一常委级落马高官", net: "江西省属国资/江中系混改、叶建春省政府班子余震；同日卸任常委去向未公布的任珠峰风险预警升至87分", url: "http://www.xinhuanet.com/20261212/256ce576ab6f4790b70946c8bceec2c3/c.html" },
     { date: "2026-12-02", name: "沈晓明 (全国人大社建委副主任委员/湘琼原书记) 官宣被查", role: "十九、二十届中央委员 · 湖南省委原书记 · 海南省委原书记/原省长", event: "12月2日20时中央纪委国家监委网站与新华社通报沈晓明涉嫌严重违纪违法接受纪律审查和监察调查；距其10月24日卸任湖南书记仅39天、11月6日在全国人大公开宪法宣誓仅26天（11.06同批转岗12名正省级首名被查高官）", net: "海南省府倪强公诉/海口罗增斌3.17亿重大立功/博鳌乐城何琼妹双开、湖南政治生态余震", url: "https://www.news.cn/legal/20261202/b9920188aadd48149d7377abcc957529/c.html" },
     { date: "2026-11-25", name: "万科启动境内债二次展期 & 华发110亿债转永续", role: "万科(22万科MTN004约12亿) ｜ 珠海华发集团/华发股份(4,047亿有息债)", event: "万科首轮181亿展期满一年，11.24启动MTN004二次展期(12.08投票、12.15无宽限期兑付，深铁两年累亏706.57亿)；同晚华发股份终止定增并将110亿股东债转无跳升永续债(惠誉已砍华发至BB+、46只债列负面观察，第62表)", net: "深铁资产抵质押见底、珠海地产+城投AAA国企信仰重估、信用债ETF折价外溢", url: "https://www.yicai.com/news/103453897.html" },
@@ -24695,7 +24795,7 @@ const MINMETALS_NEXUS_DEEP_DIVE = {
       tagCls: "tag-amber",
       person: "任珠峰（江西省委原常委、原常务副省长）",
       tie: "中国五矿原党组成员、副总经理 → 2021外放江西",
-      status: "【证据边界】截至2026.12.16无官方立案通报；但56岁盛年于11.11辞常务副省长、11.22退江西省委常委且满月无新职（同日退常委的卢小青已于12.12被查）。",
+      status: "【L3 量化观察 · 证据边界】截至2026.12.20无官方立案通报；但56岁盛年于11.11辞常务副省长、11.22退江西省委常委且近月无新职（同日退常委的卢小青已于12.12被查）。",
       impact: "同时叠加“五矿老上司国文清投案”与“江西易炼红/叶建春/李伟/卢小青连环落马”双线压力，紧盯12月下旬至江西两会。",
       url: "https://china.caixin.com/2026-08-03/102470683.html"
     },
