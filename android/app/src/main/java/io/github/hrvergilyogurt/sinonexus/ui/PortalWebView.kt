@@ -8,9 +8,9 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
-import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -28,25 +28,6 @@ const val PORTAL_ENTRY_URL = "https://$PORTAL_VIRTUAL_HOST/portal/index.html"
 private const val PORTAL_CSS_URL = "https://$PORTAL_VIRTUAL_HOST/assets/mobile_adapt.css"
 private const val PORTAL_JS_URL = "https://$PORTAL_VIRTUAL_HOST/assets/mobile_bridge.js"
 
-/**
- * Custom WebView that prevents parent Compose/AndroidViewHolder containers from
- * intercepting touch/scroll gestures on Android 14+ devices.
- */
-class SinoWebView(context: Context) : WebView(context) {
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
-                parent?.requestDisallowInterceptTouchEvent(true)
-            }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                parent?.requestDisallowInterceptTouchEvent(false)
-            }
-        }
-        return super.onTouchEvent(event)
-    }
-}
-
 class PortalWebController {
     internal var webView: WebView? = null
 
@@ -63,7 +44,8 @@ class PortalWebController {
     }
 
     fun reloadPortal() {
-        webView?.loadUrl(PORTAL_ENTRY_URL)
+        val bustUrl = "$PORTAL_ENTRY_URL?t=${System.currentTimeMillis()}"
+        webView?.loadUrl(bustUrl)
     }
 
     fun onResume() {
@@ -131,8 +113,7 @@ fun createConfiguredPortalWebView(
     controller: PortalWebController,
     onPageChanged: (String) -> Unit,
     onVersionDetected: (String) -> Unit,
-    onProgressChanged: (Int) -> Unit,
-    onFirstLoadComplete: () -> Unit
+    onProgressChanged: (Int) -> Unit
 ): WebView {
     if (BuildConfig.DEBUG) {
         WebView.setWebContentsDebuggingEnabled(true)
@@ -162,15 +143,7 @@ fun createConfiguredPortalWebView(
         .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
         .build()
 
-    var hasFinishedOnce = false
-    fun markReady() {
-        if (!hasFinishedOnce) {
-            hasFinishedOnce = true
-            onFirstLoadComplete()
-        }
-    }
-
-    val webView = SinoWebView(context).apply {
+    val webView = WebView(context).apply {
         layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
@@ -236,25 +209,25 @@ fun createConfiguredPortalWebView(
                 }
             }
 
-            override fun onPageCommitVisible(view: WebView, url: String?) {
-                super.onPageCommitVisible(view, url)
-                markReady()
-            }
-
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
                 injectMobileEnhancements(view)
-                markReady()
                 view.requestFocus()
+            }
+
+            override fun onRenderProcessGone(
+                view: WebView,
+                detail: RenderProcessGoneDetail?
+            ): Boolean {
+                // Reload cleanly if Android kills the background WebView renderer.
+                view.post { view.loadUrl(PORTAL_ENTRY_URL) }
+                return true
             }
         }
 
         webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgressChanged(newProgress)
-                if (newProgress >= 85) {
-                    markReady()
-                }
             }
 
             override fun onCreateWindow(
@@ -275,7 +248,6 @@ fun createConfiguredPortalWebView(
     }
 
     controller.webView = webView
-    // Defer initial load until the WebView is attached and measured with real screen dimensions.
     webView.post {
         webView.loadUrl(PORTAL_ENTRY_URL)
     }
