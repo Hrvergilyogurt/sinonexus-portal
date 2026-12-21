@@ -53,8 +53,19 @@ class PortalSyncManager(private val context: Context) {
     private val cachedIndexFile: File
         get() = File(portalDir, "index.html")
 
+    init {
+        // If the user upgraded to a newer APK, discard stale cached HTML from older app versions
+        // so the freshly bundled index.html is active immediately until a newer online version arrives.
+        val cachedForVersion = prefs.getInt(KEY_CACHED_FOR_VERSION_CODE, -1)
+        if (cachedForVersion in 0 until BuildConfig.VERSION_CODE) {
+            clearCachedUpdate()
+        }
+    }
+
     fun hasCachedUpdate(): Boolean =
         cachedIndexFile.exists() && cachedIndexFile.length() > MIN_VALID_HTML_BYTES
+
+    fun lastSyncTimestampMs(): Long = prefs.getLong(KEY_LAST_SYNC_MS, 0L)
 
     fun openActiveIndexStream(): InputStream {
         return if (hasCachedUpdate()) {
@@ -103,25 +114,34 @@ class PortalSyncManager(private val context: Context) {
             .remove(KEY_LAST_MODIFIED)
             .remove(KEY_SHA256)
             .remove(KEY_VERSION_LABEL)
+            .remove(KEY_CACHED_FOR_VERSION_CODE)
             .apply()
     }
 
-    suspend fun checkAndUpdate(): SyncResult = withContext(Dispatchers.IO) {
+    suspend fun checkAndUpdate(forceFullCheck: Boolean = false): SyncResult = withContext(Dispatchers.IO) {
         var connection: HttpURLConnection? = null
         val tempFile = File(portalDir, "index.html.tmp")
         try {
-            val url = URL(BuildConfig.PORTAL_REMOTE_URL)
+            val remoteUrl = if (forceFullCheck) {
+                "${BuildConfig.PORTAL_REMOTE_URL}?_=${System.currentTimeMillis()}"
+            } else {
+                BuildConfig.PORTAL_REMOTE_URL
+            }
+            val url = URL(remoteUrl)
             connection = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
+                useCaches = false
                 connectTimeout = 15_000
                 readTimeout = 30_000
                 instanceFollowRedirects = true
                 setRequestProperty("Accept", "text/html,application/xhtml+xml")
                 setRequestProperty("Accept-Encoding", "gzip")
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("Pragma", "no-cache")
                 setRequestProperty("User-Agent", "SinoNexus-Android/${BuildConfig.VERSION_NAME}")
 
-                // Only send conditional headers if we currently have a valid cached file.
-                if (hasCachedUpdate()) {
+                // Only send conditional headers on background checks when we have a valid cached file.
+                if (!forceFullCheck && hasCachedUpdate()) {
                     prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                     prefs.getString(KEY_LAST_MODIFIED, null)?.let { setRequestProperty("If-Modified-Since", it) }
                 }
@@ -196,6 +216,7 @@ class PortalSyncManager(private val context: Context) {
             prefs.edit()
                 .putString(KEY_SHA256, newHash)
                 .putLong(KEY_LAST_SYNC_MS, System.currentTimeMillis())
+                .putInt(KEY_CACHED_FOR_VERSION_CODE, BuildConfig.VERSION_CODE)
                 .apply {
                     if (etag != null) putString(KEY_ETAG, etag) else remove(KEY_ETAG)
                     if (lastModified != null) putString(KEY_LAST_MODIFIED, lastModified) else remove(KEY_LAST_MODIFIED)
@@ -252,6 +273,7 @@ class PortalSyncManager(private val context: Context) {
         private const val KEY_SHA256 = "sha256"
         private const val KEY_LAST_SYNC_MS = "last_sync_ms"
         private const val KEY_VERSION_LABEL = "version_label"
+        private const val KEY_CACHED_FOR_VERSION_CODE = "cached_for_version_code"
         private const val KEY_BUNDLED_SHA256_PREFIX = "bundled_sha256_v"
         private const val MIN_VALID_HTML_BYTES = 100 * 1024L // 100 KB minimum sanity threshold
     }

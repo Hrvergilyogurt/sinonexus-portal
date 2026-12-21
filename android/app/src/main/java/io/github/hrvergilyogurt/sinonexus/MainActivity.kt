@@ -186,13 +186,17 @@ class MainActivity : ComponentActivity() {
             }
         })
 
-        // Silent background check for GitHub Pages updates.
-        triggerSync(silent = true)
+        // Silent background check on cold start — auto-reloads immediately when newer content arrives.
+        triggerSync(silent = true, autoApply = true)
     }
 
     override fun onResume() {
         super.onResume()
         webController.onResume()
+        val elapsedMs = System.currentTimeMillis() - syncManager.lastSyncTimestampMs()
+        if (elapsedMs > RESUME_SYNC_INTERVAL_MS) {
+            triggerSync(silent = true, autoApply = false)
+        }
     }
 
     override fun onPause() {
@@ -212,22 +216,33 @@ class MainActivity : ComponentActivity() {
         webController.reloadPortal()
     }
 
-    private fun triggerSync(silent: Boolean) {
+    private fun triggerSync(silent: Boolean, autoApply: Boolean = false) {
         if (syncState.isChecking) return
         lifecycleScope.launch {
             syncState = syncState.copy(
                 isChecking = true,
                 statusMessage = if (silent) syncState.statusMessage else "正在检查 GitHub Pages 最新版本…"
             )
-            when (val result = syncManager.checkAndUpdate()) {
+            when (val result = syncManager.checkAndUpdate(forceFullCheck = !silent)) {
                 is SyncResult.Updated -> {
-                    syncState = syncManager.readCurrentState(
-                        isChecking = false,
-                        hasPendingReload = true,
-                        statusMessage = "已下载新版数据（${result.sizeKb} KB），点击刷新即可生效"
-                    )
-                    if (!silent) {
-                        Toast.makeText(this@MainActivity, "发现新版本，已下载完成", Toast.LENGTH_SHORT).show()
+                    if (autoApply || !silent) {
+                        syncState = syncManager.readCurrentState(
+                            isChecking = false,
+                            hasPendingReload = false,
+                            statusMessage = "已更新至最新版本（${result.sizeKb} KB）"
+                        )
+                        webController.reloadPortal()
+                        Toast.makeText(
+                            this@MainActivity,
+                            "已自动更新至网站最新版本",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        syncState = syncManager.readCurrentState(
+                            isChecking = false,
+                            hasPendingReload = true,
+                            statusMessage = "已下载新版数据（${result.sizeKb} KB），点击刷新即可生效"
+                        )
                     }
                 }
                 is SyncResult.UpToDate -> {
@@ -252,5 +267,9 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        private const val RESUME_SYNC_INTERVAL_MS = 5 * 60 * 1000L // 5 minutes
     }
 }
